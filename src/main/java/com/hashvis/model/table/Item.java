@@ -38,6 +38,32 @@ public class Item {
       listener.stateChanged(state);
   }
 
+  public void ghost() {
+    state = ItemState.GHOSTED;
+    notifyListener();
+  }
+
+  public void choose() {
+    if (state == ItemState.GHOSTED)
+      return;
+    state = ItemState.SELECTED;
+    notifyListener();
+  }
+
+  public void unchoose() {
+    if (state == ItemState.GHOSTED || state == ItemState.NORMAL)
+      return;
+    state = ItemState.POSTSELECTED;
+    notifyListener();
+  }
+
+  public void reset() {
+    if (state == ItemState.GHOSTED)
+      return;
+    state = ItemState.NORMAL;
+    notifyListener();
+  }
+
   public boolean isGhosted() {
     return state == ItemState.GHOSTED;
   }
