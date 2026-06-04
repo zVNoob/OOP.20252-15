@@ -34,4 +34,24 @@ public abstract class HashFunction {
   public CodePane getView() {
     return codePane.initViewPart();
   }
+
+  /**
+   * Checks whether the current hash function expression is syntactically and
+   * semantically valid.
+   *
+   * @return {@code true} if the code pane contains a valid expression,
+   *         {@code false} otherwise
+   */
+  public boolean isValidHashFunction() {
+    return codePane.isVaildHashFunction();
+  }
+
+  /**
+   * Computes the hash of the given key for a table of the given size.
+   *
+   * @param key  the key to hash
+   * @param size the number of buckets in the hash table
+   * @return an integer hash value in the range {@code [0, size - 1]}
+   */
+  public abstract int compute(String key, int size);
 }
