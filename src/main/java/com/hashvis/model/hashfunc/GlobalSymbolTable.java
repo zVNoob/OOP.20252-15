@@ -3,7 +3,6 @@ package com.hashvis.model.hashfunc;
 import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.Callable;
 
 import com.codepane.SymbolTable;
 import com.codepane.parser.func.*;
@@ -341,8 +340,29 @@ public class GlobalSymbolTable {
     return inp;
   }
 
+  /**
+   * Builds and populates the global symbol table with all built-in and default
+   * hash functions.
+   *
+   * @return the populated {@link SymbolTable}
+   */
   private static SymbolTable buildGlobalSymbolTable() {
     SymbolTable symbolTable = new SymbolTable();
+    symbolTable.set("sum", new BuiltinFunction(GlobalSymbolTable::sum, "(a): Sum of a"));
+    symbolTable.set("map", new BuiltinFunction(GlobalSymbolTable::map, "(a, f): Apply f to each element of a"));
+    symbolTable.set("filter", new BuiltinFunction(GlobalSymbolTable::filter, "(a, p): Filter a by predicate p"));
+    symbolTable.set("reduce",
+        new BuiltinFunction(GlobalSymbolTable::reduce, "(a, f): Reduce a with f, first element as initial"));
+    symbolTable.set("len", new BuiltinFunction(GlobalSymbolTable::len, "(a): Length of a"));
+    symbolTable.set("range", new BuiltinFunction(GlobalSymbolTable::range, "(end): Array of [0..end]"));
+    symbolTable.set("reverse", new BuiltinFunction(GlobalSymbolTable::reverse, "(a): Reverse of a"));
+    symbolTable.set("cat", new BuiltinFunction(GlobalSymbolTable::cat, "(a, b): Concatenate a and b"));
+    symbolTable.set("abs", new BuiltinFunction(GlobalSymbolTable::abs, "(n): Absolute value of n"));
+    symbolTable.set("all", new BuiltinFunction(GlobalSymbolTable::all, "(a, p): True if all elements satisfy p"));
+    symbolTable.set("any", new BuiltinFunction(GlobalSymbolTable::any, "(a, p): True if any element satisfies p"));
+    symbolTable.set("log2", new BuiltinFunction(GlobalSymbolTable::log2, "(n): Log2 of n"));
+    symbolTable.set("mixerHash", new BuiltinFunction(GlobalSymbolTable::mixerHash, "(n): Mixer hash of n"));
+    symbolTable.set("knuthHash", new BuiltinFunction(GlobalSymbolTable::knuthHash, "(n): Knuth hash of n"));
     return symbolTable;
   }
 
