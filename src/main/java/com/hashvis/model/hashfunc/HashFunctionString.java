@@ -20,8 +20,26 @@ public class HashFunctionString extends HashFunction {
     codePane.setArgument("s", s);
   }
 
+  /**
+   * Converts the key into an {@code ArrayList<BigInteger>} of character codes,
+   * evaluates the hash expression, and returns the result modulo the table
+   * size.
+   *
+   * @param key  the string key to hash
+   * @param size the number of buckets in the hash table
+   * @return an integer hash value in the range {@code [0, size - 1]}
+   * @throws RuntimeException if the expression does not return an integer
+   */
   @Override
   public int compute(String key, int size) {
-    return 0;
+    ArrayList<BigInteger> s = new ArrayList<BigInteger>();
+    for (int i = 0; i < key.length(); i++)
+      s.add(BigInteger.valueOf(key.charAt(i)));
+    codePane.setArgument("s", s);
+    codePane.setArgument("n", BigInteger.valueOf(size));
+    Object result = codePane.eval();
+    if (!(result instanceof BigInteger))
+      throw new RuntimeException("Hash function must return an integer");
+    return ((BigInteger) result).mod(BigInteger.valueOf(size)).intValue();
   }
 }
