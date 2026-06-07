@@ -11,6 +11,7 @@ public class SeparateChaining extends CollisionStrategyController {
   private HashFunction hashFunc;
   private Integer hashValue = null;
   private Row currentRow = null;
+  private ArrayList<String> traversal;
   @Override
   public boolean useSeparateChaining() {
     return true;
@@ -57,6 +58,7 @@ public class SeparateChaining extends CollisionStrategyController {
   @Override
   protected void uniqueInitalize(HashAction action){
     this.action  = action;
+    traversal    = new ArrayList<>();
     currentItem  = null;
     hashValue    = null;
     currentRow   = null;
@@ -69,6 +71,7 @@ public class SeparateChaining extends CollisionStrategyController {
   @Override 
   protected Item currentbucketValue(Row row){
     currentItem=row.nextItem();
+    if(currentItem!=null){traversal.add(currentItem.getName());}
     return currentItem;
   }
   // Resolution steps
@@ -89,6 +92,13 @@ public class SeparateChaining extends CollisionStrategyController {
       case 2 -> {return processFoundItem(currentRow);}
     }
     return new Result("Checking item: " + currentItem.getName() + " No match", 0);
+  }
+  @Override 
+  protected String   collisonTraversal(){
+    if(traversal.size()<=0){
+      return "";
+    }
+    return  String.join("-> ", traversal);
   }
   @Override
   protected Result processFoundItem(Row row) {
