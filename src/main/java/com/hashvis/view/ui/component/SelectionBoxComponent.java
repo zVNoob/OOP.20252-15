@@ -46,9 +46,27 @@ public class SelectionBoxComponent extends JPanel {
     public SelectionBoxComponent(String description, String[] options, Dimension size){
         this(description, size);
         //Setup the selection list
-        //setupSelectionList(options);
+        setupSelectionList(options);
     }
 
- 
+    /**
+     * Set up the selection box component with predefined options list
+     * @param options the options
+     */
+    public void setupSelectionList(String[] options){
+        selectionList.removeAllItems(); //Clear 
+        //Add the options
+        for (String option : options) {
+            selectionList.addItem(option);
+        }
+    }
+
+    /**
+     * Get the selected option of this component
+     * @return the selected option 
+     */
+    public String getSelectedOption(){
+        return (String)selectionList.getSelectedItem();
+    }
     
 }
