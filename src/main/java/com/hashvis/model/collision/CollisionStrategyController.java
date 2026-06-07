@@ -12,6 +12,8 @@ abstract class CollisionStrategyController implements CollisionResolver{
   	protected Table table;
 	protected  HashAction action;
 
+	private Row mark=null;
+	private boolean ghost=false;
 	private int keyCount=0;
 	private boolean checkpoint=true;
 
@@ -32,9 +34,9 @@ abstract class CollisionStrategyController implements CollisionResolver{
     	ArrayList<String> pseudocode = new ArrayList<String>();
 		pseudocode.addAll(initalizePseudocode());
         switch (action) {
-            case (HashAction.INSERT) -> {pseudocode.addAll(caseInsert());}
-            case (HashAction.DELETE) -> {pseudocode.addAll(caseDelete());}
-            case (HashAction.SEARCH) -> {pseudocode.addAll(caseSearch());}
+            case HashAction.INSERT -> {pseudocode.addAll(caseInsert());}
+            case HashAction.DELETE -> {pseudocode.addAll(caseDelete());}
+            case HashAction.SEARCH -> {pseudocode.addAll(caseSearch());}
             default  -> {return new ArrayList<String>();}
         }
     	return pseudocode;
@@ -46,7 +48,13 @@ abstract class CollisionStrategyController implements CollisionResolver{
 		this.action=action;
 		return getAlgorithm(action);
 	}
-	protected ArrayList<String> getAlgorithm(HashAction action) {}
+	protected ArrayList<String> getAlgorithm(HashAction action) {
+		checkpoint=true;
+		mark      =null;
+    	ghost     =false;
+		uniqueInitalize(action);
+	    return getPseudocode(action);
+	}
 	@Override
   	public Result nextStep() {
 		if(keyCount==table.size() && action == HashAction.INSERT && !useSeparateChaining()){return new Result("Error: Table is full", -1);}
@@ -59,7 +67,37 @@ abstract class CollisionStrategyController implements CollisionResolver{
 		checkpoint=false;
 		return processInsertion();
   	}
-	protected Result processInsertion(){}
-	protected int searching_bound(Row row) {}
-	protected Result processFoundItem(Row row) {}
+	protected Result processInsertion(){
+		if(mark==null){return new Result("Can't insert " + key + " key into the hash table "+"<br/>Traversal : "+ collisonTraversal(), -1);}
+		if(ghost){mark.removeItem(mark.getItems().get(0));}
+		mark.addItem(key);
+		keyCount++;
+		return new Result("Inserted " + key + " into bucket " + mark.getIndex() +"<br/>Traversal : "+ collisonTraversal(), -1);
+	}
+	protected int searching_bound(Row row) {
+		Item item=currentbucketValue(row);
+		if(item==null){
+			if(mark==null){mark = row;}
+			return 1;
+		}
+		if (item.isGhosted()){
+			ghost=true;
+			if(mark==null){mark = row;}
+			return 0;
+		}
+		if (item.getName().equals(key)) {return 2;}
+		return 0;
+	}
+	protected Result processFoundItem(Row row) {
+		switch (action){
+			case HashAction.INSERT -> { return new Result("Error: Duplicate key " + key +"<br/>Traversal : "+ collisonTraversal(), -1);}
+			case HashAction.DELETE -> {
+				Item item = row.getItems().get(0);
+				item.ghost();
+				keyCount--;
+				return new Result("Deleted key " + key +"\nTraversal : "+ collisonTraversal(), -1);
+			}  
+			default-> { return new Result("Found key " + key +"<br/>Traversal : "+ collisonTraversal(), -1);}
+		}  
+ 	}
 }
