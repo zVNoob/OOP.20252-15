@@ -7,10 +7,32 @@ import com.hashvis.model.hashfunc.HashFunction;
 import com.hashvis.model.table.Row;
 import com.hashvis.model.table.Item;
 abstract class OpenAddressing extends CollisionStrategyController {
+  private Integer probeCount = 0;
+  private Integer hashValue = null;
+  private HashFunction hashFunc;
+  private Row currentRow = null;
+  
+  abstract protected int handleBucketSelection(int hashValue, int probeCount);
 
   @Override
   public boolean useSeparateChaining() {return false;}
-  
+  @Override
+  public void setHashFunctionFields(List<HashFunction> hashFunctions) {hashFunc = hashFunctions.get(0);}
+  @Override
+  protected void uniqueInitalize(HashAction action){
+    probeCount   = 0;
+    hashValue    = null;
+    currentRow   = null;
+  }
+  @Override
+  protected Result firstStep() {
+    if (hashValue == null){return handleHashing();}
+    return null;
+  }
+  private Result handleHashing() {
+    hashValue = hashFunc.compute(key, table.size());
+    return new Result("Hash value: " + hashValue, 0);
+  }
   @Override
   protected ArrayList<String> initalizePseudocode(){	
     ArrayList<String> pseudocode = new ArrayList<String>();
@@ -50,5 +72,30 @@ abstract class OpenAddressing extends CollisionStrategyController {
 		pseudocode.add(getcurrent_ResolverType());
 		return pseudocode;
 	}
-  
+  @Override 
+  protected Item currentbucketValue(Row row){
+    try {
+      Item item= row.getItems().get(0);
+      return item;
+    } catch (Exception e) {
+      return null;
+    }
+  }
+  @Override 
+  protected Result searching(){
+    if (currentRow == null){
+      if (probeCount == table.size()){probeCount=0;return null;}
+      currentRow = table.getRow(handleBucketSelection(hashValue,probeCount));
+      probeCount++;
+      return new Result("Accessing bucket index " + currentRow.getIndex(), 0);
+    }
+    int caset = searching_bound(currentRow);
+    /// calling searching_bound to check if the action meet the requiment to stop
+    switch(caset){
+      case 1 -> {currentRow=null;return null;}
+      case 2 -> {return processFoundItem(currentRow);}
+    }
+    currentRow=null;
+    return new Result("Checking item: " + " No match", 0);
+  }
 }
