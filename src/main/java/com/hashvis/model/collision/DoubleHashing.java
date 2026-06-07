@@ -53,4 +53,23 @@ public class DoubleHashing extends OpenAddressing {
     hashValue1 = null;
     hashValue2 = null;
   }
+
+  @Override
+  protected int handleBucketSelection(int hashValue, int probeCount) {
+    return (hashValue+probeCount*hashValue2)%table.size();
+  }
+
+  @Override
+  public Result firstStep() {
+    if (hashValue1 == null) {
+      hashValue1 = hashFunc1.compute(key, table.size());
+      return new Result("Hash value: " + hashValue1, 0);
+    }
+    if (hashValue2 == null) {
+      hashValue2 = hashFunc2.compute(key, table.size());
+      if (hashValue2 == 0) {hashValue2 = 1;}/// Avoid meaningless loop
+      return new Result("Hash value: " + hashValue2, 0);
+    }
+    return null;
+  }
 }
