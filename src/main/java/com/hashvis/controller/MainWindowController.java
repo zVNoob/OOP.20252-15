@@ -57,8 +57,47 @@ public class MainWindowController {
 
   }
 
-  private void onCreateTableEvent() {
+  private int getTableSize() {
+    try {
+      return Integer.parseInt(view.getTableSize());
+    } catch (NumberFormatException e) {
+      throw new IllegalArgumentException("Invalid table size");
+    } catch (NullPointerException e) {
+      throw new IllegalArgumentException("Empty table size input field");
+    }
+  }
 
+  private void setTable(Table table) {
+    this.table = table;
+    if (resolver.useSeparateChaining())
+      view.setHashTableView(new SeparateChainingTableView(table));
+    else
+      view.setHashTableView(new OpenAddressingTableView(table));
+  }
+
+  private void onCreateTableEvent() {
+    try {
+      // Reset the table and pseudo code view
+      view.resetHashTable();
+      view.resetPseudoCode();
+
+      // Take the user data and initialize new hash table
+      int tableSize = getTableSize();
+      resolver.setHashFunctionFields(hashFunctions);
+      for (HashFunction hf : hashFunctions)
+        if (!hf.isValidHashFunction())
+          view.alertError("Invalid hash function");
+
+      // Reset the hash function code pane to default
+      hashFunctions = resolver.getHashFunctionFields(dataType);
+      view.setUphashFunctionFields(hashFunctions);
+
+      // Create the hash table
+      Table table = new Table(tableSize);
+      setTable(table);
+    } catch (Exception e) {
+      view.alertError(e.getMessage());
+    }
   }
 
   private void onRunEvent() {

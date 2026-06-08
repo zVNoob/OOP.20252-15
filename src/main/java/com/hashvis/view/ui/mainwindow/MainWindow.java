@@ -99,8 +99,22 @@ public class MainWindow extends JFrame {
     createControlPanel.addCreateButtonListener(listener);
   }
 
+  public String getTableSize() {
+    return createControlPanel.getTableSize();
+  }
+
   public void setUphashFunctionFields(List<HashFunction> hashFunctions) {
     createControlPanel.setUphashFunctionFields(hashFunctions);
+  }
+
+  public void resetHashTable() {
+    hashTableArea.removeAll();
+    hashTableArea.revalidate();
+    hashTableArea.repaint();
+  }
+
+  public void resetPseudoCode() {
+    pseudoCodeView.clear();
   }
 
   public void alertError(String message) {
