@@ -11,6 +11,7 @@ abstract class OpenAddressing extends CollisionStrategyController {
   private Integer hashValue = null;
   private HashFunction hashFunc;
   private Row currentRow = null;
+  private ArrayList<Integer> traversal;
   
   abstract protected int handleBucketSelection(int hashValue, int probeCount);
 
@@ -20,6 +21,7 @@ abstract class OpenAddressing extends CollisionStrategyController {
   public void setHashFunctionFields(List<HashFunction> hashFunctions) {hashFunc = hashFunctions.get(0);}
   @Override
   protected void uniqueInitalize(HashAction action){
+    traversal    = new ArrayList<>();
     probeCount   = 0;
     hashValue    = null;
     currentRow   = null;
@@ -87,6 +89,7 @@ abstract class OpenAddressing extends CollisionStrategyController {
       if (probeCount == table.size()){probeCount=0;return null;}
       currentRow = table.getRow(handleBucketSelection(hashValue,probeCount));
       probeCount++;
+      traversal.add(currentRow.getIndex());
       return new Result("Accessing bucket index " + currentRow.getIndex(), 0);
     }
     int caset = searching_bound(currentRow);
@@ -97,5 +100,12 @@ abstract class OpenAddressing extends CollisionStrategyController {
     }
     currentRow=null;
     return new Result("Checking item: " + " No match", 0);
+  }
+  @Override 
+  protected String   collisonTraversal(){
+    if(traversal.size()<=0){
+      return "[]";
+    }
+    return traversal.toString();
   }
 }

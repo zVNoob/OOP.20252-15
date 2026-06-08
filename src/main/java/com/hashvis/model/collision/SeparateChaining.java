@@ -103,12 +103,12 @@ public class SeparateChaining extends CollisionStrategyController {
   @Override
   protected Result processFoundItem(Row row) {
     switch (action){
-      case HashAction.INSERT -> {return new Result("Error: Duplicate key " + key +"Traversal : "+ collisonTraversal(), -1);} 
+      case HashAction.INSERT -> {return new Result("Error: Duplicate key " + key +"<br/>Traversal : "+ collisonTraversal(), -1);} 
       case HashAction.DELETE -> {
         row.removeItem(currentItem);
-        return new Result("Deleted key " + key +"Traversal : "+ collisonTraversal(), -1);
+        return new Result("Deleted key " + key +"<br/>Traversal : "+ collisonTraversal(), -1);
       } 
-      default ->{return new Result("Found key " + key +"Traversal : "+ collisonTraversal(), -1);}
+      default ->{return new Result("Found key " + key +"<br/>Traversal : "+ collisonTraversal(), -1);}
     }
   }
   protected Result handleHashing() {
