@@ -1,0 +1,70 @@
+package com.hashvis.applicationmanager;
+
+import com.hashvis.view.ui.startwindow.StartWindow;
+import com.hashvis.view.ui.mainwindow.MainWindow;
+import com.hashvis.controller.MainWindowController;
+import com.hashvis.controller.StartWindowController;
+import com.hashvis.model.collision.CollisionResolver;
+import com.hashvis.model.util.DataType;
+
+
+/**
+ * Top-level application controller that manages start and main windows, and routes between different views.
+ * This will manipulate the lifecycle of the application, along with the controllers.
+ */
+public class ApplicationManager{
+    private StartWindowController startCtrl; //Controller for the start window
+    private MainWindowController mainCtrl; //Controller for the main window
+
+    /**
+     * Launch the application by open the start window
+     */
+    public void launch(){
+        openStartWindow();
+    }
+
+    /**
+     * Open the start window
+     */
+    public void openStartWindow() {
+        //Close the main window if it's open
+        if(mainCtrl != null){
+            mainCtrl.setViewVisible(false);
+            mainCtrl = null;
+        }
+        
+        //Open the start window
+        StartWindow newStartWindow = new StartWindow();
+        startCtrl = new StartWindowController(newStartWindow, this);
+        startCtrl.setViewVisible(true);
+    }
+
+    /**
+     * Open the main window
+     * If it is opened from the start window then pull the user input to main window via controller
+     * @throw NullPointerException if start window is not open
+     */
+    public void openMainWindow() {
+        CollisionResolver resolver;
+        DataType dataType;
+
+        //Get the collision resolver and data type
+        //Close the start window if it's open
+        try{
+            resolver= startCtrl.getCollisionResolver();
+            dataType = startCtrl.getDataType();
+            if(resolver == null || dataType == null) 
+                throw new IllegalArgumentException("Please select a collision resolver and data type before opening main window");
+            startCtrl.setViewVisible(false);
+            startCtrl = null;
+        }catch(NullPointerException npe){
+            throw new IllegalStateException("Start window must be open before opening main window");
+        }
+
+        //Open the main window
+        MainWindow newMainWindow = new MainWindow();
+        mainCtrl = new MainWindowController(resolver, dataType, newMainWindow, this);
+        mainCtrl.setViewVisible(true);
+    }
+    
+}
