@@ -59,12 +59,14 @@ public class MainWindowController {
   private String getInputKey() {
     try {
       String inputKey = view.getInputKey();
+      if (inputKey == null)
+        throw new IllegalArgumentException("Empty key input field");
       if (dataType.validate(inputKey))
         return inputKey;
       else
-        throw new IllegalArgumentException("Invalid input key");
+        throw new IllegalArgumentException("Invalid key type");
     } catch (Exception e) {
-      throw new IllegalArgumentException("Empty key input field");
+      throw new IllegalArgumentException("Invalid input key");
     }
   }
 
@@ -96,6 +98,7 @@ public class MainWindowController {
   private void onCreateTableEvent() {
     try {
       // Reset the table and pseudo code view
+      table = null;
       view.resetHashTable();
       view.resetPseudoCode();
 
@@ -104,7 +107,7 @@ public class MainWindowController {
       resolver.setHashFunctionFields(hashFunctions);
       for (HashFunction hf : hashFunctions)
         if (!hf.isValidHashFunction())
-          view.alertError("Invalid hash function");
+          throw new IllegalArgumentException("Invalid hash function");
 
       // Reset the hash function code pane to default
       hashFunctions = resolver.getHashFunctionFields(dataType);
