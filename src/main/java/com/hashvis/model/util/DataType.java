@@ -13,7 +13,7 @@ public enum DataType {
       try {
         Integer.parseInt(value);
         return true;
-      } catch (NumberFormatException e) {
+      } catch (Exception e) {
         return false;
       }
     }
