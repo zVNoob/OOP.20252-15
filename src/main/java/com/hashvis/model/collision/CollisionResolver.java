@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.hashvis.model.hashfunc.*;
 import com.hashvis.model.table.Table;
+import com.hashvis.model.util.*;
 
 /**
  * Defines the contract for hash table collision resolution strategies.
@@ -14,23 +15,9 @@ import com.hashvis.model.table.Table;
  */
 public interface CollisionResolver {
   /**
-   * The type of hash table operation to visualize.
-   */
-  public enum HashAction {
-    INSERT, SEARCH, DELETE
-  }
-
-  /**
-   * The data type of the key being operated on.
-   */
-  public enum DataType {
-    STRING, INTEGER
-  }
-
-  /**
    * Holds the result of a single visualization step.
    *
-   * @param message    the status message to display to the user
+   * @param message     the status message to display to the user
    * @param currentLine the current pseudocode line number, or -1 to signal
    *                    that visualization is complete
    */
