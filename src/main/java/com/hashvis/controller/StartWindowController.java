@@ -2,6 +2,7 @@ package com.hashvis.controller;
 
 import java.util.Map;
 
+import com.hashvis.applicationmanager.ApplicationManager;
 import com.hashvis.model.collision.CollisionResolver;
 import com.hashvis.model.collision.DoubleHashing;
 import com.hashvis.model.collision.LinearProbing;
@@ -17,11 +18,11 @@ import com.hashvis.view.ui.startwindow.StartWindow;
 public class StartWindowController {
   private StartWindow view; // The start window
 
-  public StartWindowController(StartWindow view) {
+  public StartWindowController(StartWindow view, ApplicationManager manager) {
     this.view = view; // Inject view
 
     // Setup the action listener for create table button
-    view.addCreateTableButtonListener(e -> onCreateTableEvent());
+    view.addCreateTableButtonListener(e -> manager.openMainWindow());
   }
 
   // Collision resolvers table
@@ -52,14 +53,6 @@ public class StartWindowController {
    */
   public DataType getDataType() {
     return dataTypes.get(view.getDataType());
-  }
-
-  /**
-   * Specify the event for the create table button
-   */
-  public void onCreateTableEvent() {
-    // Open the main window and pass the hash table parameters
-
   }
 
   /**

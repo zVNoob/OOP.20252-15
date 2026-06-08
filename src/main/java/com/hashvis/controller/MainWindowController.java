@@ -6,6 +6,7 @@ import javax.swing.Timer;
 import com.hashvis.view.table.OpenAddressingTableView;
 import com.hashvis.view.table.SeparateChainingTableView;
 import com.hashvis.view.ui.mainwindow.MainWindow;
+import com.hashvis.applicationmanager.ApplicationManager;
 import com.hashvis.model.collision.CollisionResolver;
 import com.hashvis.model.collision.CollisionResolver.Result;
 import com.hashvis.model.hashfunc.HashFunction;
@@ -38,17 +39,14 @@ public class MainWindowController {
    * @param view       the main window view
    * @param appRouting the application window control interface
    */
-  public MainWindowController(CollisionResolver resolver, DataType dataType, MainWindow view) {
+  public MainWindowController(CollisionResolver resolver, DataType dataType, MainWindow view, ApplicationManager appRouting) {
     this.view = view;
     this.resolver = resolver;
     this.dataType = dataType;
     this.hashFunctions = resolver.getHashFunctionFields(dataType);
 
     // Initializing button functionalities
-    // TODO: Make back button return the user to the start window
-    view.addBackButtonListener(e -> {
-      return;
-    });
+    view.addBackButtonListener(e -> appRouting.openStartWindow());
     view.addCreateButtonListener(e -> onCreateTableEvent());
     view.addRunButtonListener(e -> onRunEvent());
 
