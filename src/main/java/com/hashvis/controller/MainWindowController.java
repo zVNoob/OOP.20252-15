@@ -1,0 +1,72 @@
+package com.hashvis.controller;
+
+import java.util.List;
+import javax.swing.Timer;
+
+import com.hashvis.view.table.OpenAddressingTableView;
+import com.hashvis.view.table.SeparateChainingTableView;
+import com.hashvis.view.ui.mainwindow.MainWindow;
+import com.hashvis.model.collision.CollisionResolver;
+import com.hashvis.model.collision.CollisionResolver.Result;
+import com.hashvis.model.hashfunc.HashFunction;
+import com.hashvis.model.util.*;
+import com.hashvis.model.table.Table;
+
+/**
+ * Coordinates the main hash table visualization window and its sub-panels.
+ *
+ * Manages the top-level view of the application, including the hash table
+ * display, the visualizer panel, and transitions between the control panel
+ * and the table creation panel.
+ */
+public class MainWindowController {
+  // View
+  private MainWindow view;
+
+  // Model
+  private Table table;
+  private CollisionResolver resolver;
+  private DataType dataType;
+  List<HashFunction> hashFunctions;
+
+  /**
+   * Constructs a new main window controller with the specified resolver and
+   * key type, and sets up the initial table and sub-controllers.
+   *
+   * @param resolver   the collision resolution strategy to use
+   * @param dataType   the type of key data
+   * @param view       the main window view
+   * @param appRouting the application window control interface
+   */
+  public MainWindowController(CollisionResolver resolver, DataType dataType, MainWindow view) {
+    this.view = view;
+    this.resolver = resolver;
+    this.dataType = dataType;
+    this.hashFunctions = resolver.getHashFunctionFields(dataType);
+
+    // Initializing button functionalities
+    // TODO: Make back button return the user to the start window
+    view.addBackButtonListener(e -> {
+      return;
+    });
+    view.addCreateButtonListener(e -> onCreateTableEvent());
+    view.addRunButtonListener(e -> onRunEvent());
+
+    // Initialize the hash function code pane
+    view.setUphashFunctionFields(hashFunctions);
+
+  }
+
+  private void onCreateTableEvent() {
+
+  }
+
+  private void onRunEvent() {
+
+  }
+
+  public void setViewVisible(boolean visible) {
+    view.setVisible(visible);
+  }
+
+}

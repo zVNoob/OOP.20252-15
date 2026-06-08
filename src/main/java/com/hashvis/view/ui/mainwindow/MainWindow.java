@@ -4,6 +4,12 @@ import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 
 import java.awt.*;
+import java.awt.event.ActionListener;
+
+import com.hashvis.model.hashfunc.HashFunction;
+import com.hashvis.view.table.TableView;
+
+import java.util.List;
 
 public class MainWindow extends JFrame {
   private final JPanel controlPanelArea;
@@ -68,4 +74,37 @@ public class MainWindow extends JFrame {
     add(splitPane2, BorderLayout.CENTER);
 
   }
+
+  /**
+   * Sets the component displayed in the hash table view area.
+   *
+   * @param view the component to show in the hash table area
+   */
+  public void setHashTableView(TableView view) {
+    hashTableArea.removeAll();
+    hashTableArea.add(view, BorderLayout.CENTER);
+    hashTableArea.revalidate();
+    hashTableArea.repaint();
+  }
+
+  public void addBackButtonListener(ActionListener listener) {
+    backButton.addActionListener(listener);
+  }
+
+  public void addRunButtonListener(ActionListener listener) {
+    actionControlPanel.addRunButtonListener(listener);
+  }
+
+  public void addCreateButtonListener(ActionListener listener) {
+    createControlPanel.addCreateButtonListener(listener);
+  }
+
+  public void setUphashFunctionFields(List<HashFunction> hashFunctions) {
+    createControlPanel.setUphashFunctionFields(hashFunctions);
+  }
+
+  public void alertError(String message) {
+    JOptionPane.showMessageDialog(this, message, "Error", JOptionPane.ERROR_MESSAGE);
+  }
+
 }
