@@ -127,7 +127,8 @@ abstract class OpenAddressing extends CollisionStrategyController {
         probeCount = 0;
         return null;
       }
-      currentRow = table.getRow(handleBucketSelection(hashValue, probeCount));
+      if(hashValue==null){currentRow = table.getRow(handleBucketSelection(0, probeCount);}
+      else{currentRow = table.getRow(handleBucketSelection(hashValue, probeCount));}
       probeCount++;
       traversal.add(currentRow.getIndex());
       return new Result("Accessing bucket index " + currentRow.getIndex(), 0);
