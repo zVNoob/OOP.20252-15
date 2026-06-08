@@ -7,6 +7,12 @@ import com.hashvis.model.hashfunc.HashFunction;
 import com.hashvis.model.hashfunc.HashFunctionNumber;
 import com.hashvis.model.hashfunc.HashFunctionString;
 
+/**
+ * Open addressing strategy that uses two hash functions.
+ * The bucket index at probe step {@code k} is:
+ * {@code (hash1 + k * hash2) mod tableSize}.
+ * Requires two hash function fields from the user.
+ */
 public class DoubleHashing extends OpenAddressing {
   private Integer hashValue1 = null;
   private Integer hashValue2 = null;
@@ -22,6 +28,12 @@ public class DoubleHashing extends OpenAddressing {
   protected String getcurrent_ResolverType(){
     return " i = (base + step * jumpdistance) % size of HT";
   }
+  /**
+   * Returns two hash function instances for double hashing.
+   *
+   * @param dataType the data type of the key
+   * @return a list containing two hash functions of the same type
+   */
   @Override
   public List<HashFunction> getHashFunctionFields(DataType dataType) {
     HashFunction hf1;
@@ -40,6 +52,12 @@ public class DoubleHashing extends OpenAddressing {
     return List.of(hf1, hf2);
   }
 
+  /**
+   * Sets both hash functions. Expects exactly two functions.
+   *
+   * @param hashFunctions the two hash functions to use
+   * @throws IllegalArgumentException if the list size is not 2
+   */
   @Override
   public void setHashFunctionFields(List<HashFunction> hashFunctions) {
     if (hashFunctions.size() != 2){throw new IllegalArgumentException("Expected 2 hash functions, but got " + hashFunctions.size());}
