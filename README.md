@@ -26,7 +26,7 @@
 | Member ID | Full Name             | Student ID    |  Github|
 | :--:|    :---:              |       :---:   | :---:|
 | 1   | Lê Sỹ Nhật Minh   | 202417168 | https://github.com/iihuh |
-| 2   | Khường Công Khoa  | 202417143 | https://github.com/Khoak8402 |
+| 2   | Khương Công Khoa  | 202417143 | https://github.com/Khoak8402 |
 | 3   | Nguyễn Trung Kiên | 202417150 | https://github.com/zVNoob |
 | 4   | Phạm Trung Kiên   | 202417149 | https://github.com/phamkien30102006 |
 | 5   | Nguyễn Văn Lâm    | 202417153 | https://github.com/AxproThePope99 |
