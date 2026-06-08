@@ -80,7 +80,7 @@ public class DoubleHashing extends OpenAddressing {
 
   @Override
   protected int handleBucketSelection(int hashValue, int probeCount) {
-    return (hashValue + probeCount * hashValue2) % table.size();
+    return (hashValue1 + probeCount * hashValue2) % table.size();
   }
 
   @Override
