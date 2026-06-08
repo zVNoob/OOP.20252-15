@@ -107,10 +107,26 @@ public class MainWindow extends JFrame {
     createControlPanel.setUphashFunctionFields(hashFunctions);
   }
 
+  public String getInputKey() {
+    return actionControlPanel.getInputKey();
+  }
+
+  public String getTableAction() {
+    return actionControlPanel.getTableAction();
+  }
+
   public void resetHashTable() {
     hashTableArea.removeAll();
     hashTableArea.revalidate();
     hashTableArea.repaint();
+  }
+
+  public void setRunStatus(String status) {
+    pseudoCodeView.setStatus(status);
+  }
+
+  public void setPseudoCode(List<String> lines) {
+    pseudoCodeView.setPseudocode(lines);
   }
 
   public void resetPseudoCode() {
@@ -119,6 +135,11 @@ public class MainWindow extends JFrame {
 
   public void alertError(String message) {
     JOptionPane.showMessageDialog(this, message, "Error", JOptionPane.ERROR_MESSAGE);
+  }
+
+  public void setEnableInteraction(boolean enable) {
+    actionControlPanel.setEnableInteraction(enable);
+    createControlPanel.setEnableInteraction(enable);
   }
 
 }

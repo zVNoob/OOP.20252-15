@@ -57,6 +57,19 @@ public class MainWindowController {
 
   }
 
+  // Get and validate user input
+  private String getInputKey() {
+    try {
+      String inputKey = view.getInputKey();
+      if (dataType.validate(inputKey))
+        return inputKey;
+      else
+        throw new IllegalArgumentException("Invalid input key");
+    } catch (Exception e) {
+      throw new IllegalArgumentException("Empty key input field");
+    }
+  }
+
   private int getTableSize() {
     try {
       return Integer.parseInt(view.getTableSize());
@@ -65,6 +78,13 @@ public class MainWindowController {
     } catch (NullPointerException e) {
       throw new IllegalArgumentException("Empty table size input field");
     }
+  }
+
+  private HashAction getAction() {
+    HashAction ha = HashAction.parse(view.getTableAction());
+    if (ha == null)
+      throw new IllegalArgumentException("Invalid table action");
+    return ha;
   }
 
   private void setTable(Table table) {
@@ -101,7 +121,44 @@ public class MainWindowController {
   }
 
   private void onRunEvent() {
+    // Freeze the input and button during visualization
+    view.setEnableInteraction(false);
 
+    try {
+      if (table == null)
+        throw new IllegalStateException("Table must be created first");
+
+      String inputKey = getInputKey();
+      HashAction action = getAction();
+
+      // Get the pseudo code
+      List<String> pseudoCode = resolver.getAlgorithmAndInitalize(action, inputKey, table);
+      view.setPseudoCode(pseudoCode);
+
+      // Reset table to default
+      table.reset();
+
+      // Play visualize animation
+      Timer timer = new Timer(1000, null);
+      timer.addActionListener(e -> {
+        Result r;
+        try {
+          r = resolver.nextStep();
+        } catch (RuntimeException e1) {
+          r = new Result(e1.getMessage(), -1);
+        }
+        view.setRunStatus(r.message());
+        if (r.currentLine() == -1) {
+          timer.stop();
+          view.setEnableInteraction(true);
+        }
+      });
+
+      timer.start();
+    } catch (Exception e) {
+      view.alertError(e.getMessage());
+      view.setEnableInteraction(true);
+    }
   }
 
   public void setViewVisible(boolean visible) {
