@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import com.hashvis.model.hashfunc.HashFunction;
 import com.hashvis.model.hashfunc.HashFunctionNumber;
 import com.hashvis.model.hashfunc.HashFunctionString;
+import com.hashvis.model.util.*;
 
 /**
  * Open addressing strategy that uses two hash functions.
@@ -18,16 +19,19 @@ public class DoubleHashing extends OpenAddressing {
   private Integer hashValue2 = null;
   private HashFunction hashFunc1;
   private HashFunction hashFunc2;
-  @Override 
-  protected ArrayList<String> initalizePseudocode(){
+
+  @Override
+  protected ArrayList<String> initalizePseudocode() {
     ArrayList<String> pseudocode = new ArrayList<String>();
     pseudocode.add("step = 0 ; i = base =hash1(k,n) ; jumpdistance = hash2(k,n)");
     return pseudocode;
   }
+
   @Override
-  protected String getcurrent_ResolverType(){
+  protected String getcurrent_ResolverType() {
     return " i = (base + step * jumpdistance) % size of HT";
   }
+
   /**
    * Returns two hash function instances for double hashing.
    *
@@ -60,7 +64,9 @@ public class DoubleHashing extends OpenAddressing {
    */
   @Override
   public void setHashFunctionFields(List<HashFunction> hashFunctions) {
-    if (hashFunctions.size() != 2){throw new IllegalArgumentException("Expected 2 hash functions, but got " + hashFunctions.size());}
+    if (hashFunctions.size() != 2) {
+      throw new IllegalArgumentException("Expected 2 hash functions, but got " + hashFunctions.size());
+    }
     hashFunc1 = hashFunctions.get(0);
     hashFunc2 = hashFunctions.get(1);
   }
@@ -74,7 +80,7 @@ public class DoubleHashing extends OpenAddressing {
 
   @Override
   protected int handleBucketSelection(int hashValue, int probeCount) {
-    return (hashValue+probeCount*hashValue2)%table.size();
+    return (hashValue + probeCount * hashValue2) % table.size();
   }
 
   @Override
@@ -85,7 +91,9 @@ public class DoubleHashing extends OpenAddressing {
     }
     if (hashValue2 == null) {
       hashValue2 = hashFunc2.compute(key, table.size());
-      if (hashValue2 == 0) {hashValue2 = 1;}/// Avoid meaningless loop
+      if (hashValue2 == 0) {
+        hashValue2 = 1;
+      } /// Avoid meaningless loop
       return new Result("Hash value: " + hashValue2, 0);
     }
     return null;
