@@ -6,6 +6,12 @@ import com.hashvis.model.hashfunc.HashFunction;
 import com.hashvis.model.table.Item;
 import com.hashvis.model.table.Row;
 import java.util.ArrayList;
+/**
+ * Collision resolution strategy using separate chaining.
+ * Each bucket holds a chain of items; collisions are resolved by
+ * appending to the chain. The traversal follows the linked chain
+ * within a single bucket.
+ */
 public class SeparateChaining extends CollisionStrategyController {
   private Item currentItem = null;
   private HashFunction hashFunc;
