@@ -118,7 +118,11 @@ abstract class CollisionStrategyController implements CollisionResolver {
       }
     }
     checkpoint = false;
-    return processInsertion();
+    if (action == HashAction.INSERT) {
+      return processInsertion();
+    } else {
+      return new Result("Can't find key " + key + "<br/>Traversal : " + collisonTraversal(), -1);
+    }
   }
 
   /**
