@@ -23,12 +23,48 @@ public class ApplicationManager{
         openStartWindow();
     }
 
+    /**
+     * Open the start window
+     */
     public void openStartWindow() {
-
+        //Close the main window if it's open
+        if(mainCtrl != null){
+            mainCtrl.setViewVisible(false);
+            mainCtrl = null;
+        }
+        
+        //Open the start window
+        StartWindow newStartWindow = new StartWindow();
+        startCtrl = new StartWindowController(newStartWindow, this);
+        startCtrl.setViewVisible(true);
     }
 
+    /**
+     * Open the main window
+     * If it is opened from the start window then pull the user input to main window via controller
+     * @throw NullPointerException if start window is not open
+     */
     public void openMainWindow() {
+        CollisionResolver resolver;
+        DataType dataType;
 
+        //Get the collision resolver and data type
+        //Close the start window if it's open
+        try{
+            resolver= startCtrl.getCollisionResolver();
+            dataType = startCtrl.getDataType();
+            if(resolver == null || dataType == null) 
+                throw new IllegalArgumentException("Please select a collision resolver and data type before opening main window");
+            startCtrl.setViewVisible(false);
+            startCtrl = null;
+        }catch(NullPointerException npe){
+            throw new IllegalStateException("Start window must be open before opening main window");
+        }
+
+        //Open the main window
+        MainWindow newMainWindow = new MainWindow();
+        mainCtrl = new MainWindowController(resolver, dataType, newMainWindow, this);
+        mainCtrl.setViewVisible(true);
     }
     
 }
