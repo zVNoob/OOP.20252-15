@@ -24,6 +24,36 @@ public class StartWindowController {
         view.addCreateTableButtonListener(e -> onCreateTableEvent());
     }
 
+    //Collision resolvers table
+    private final Map<String, CollisionResolver> collisionResolvers = Map.of(
+        "Separate Chaining", new SeparateChaining(),
+        "Linear Probing", new LinearProbing(),
+        "Quadratic Probing", new QuadraticProbing(),
+        "Double Hashing", new DoubleHashing()
+    );
+
+    //Data types table
+    private final Map<String, DataType> dataTypes = Map.of(
+        "Integer", DataType.INTEGER,
+        "String", DataType.STRING
+    );
+
+    /**
+     * Get the selected collision resolver by getting and parsing it from the view 
+     * @return the selected collision resolver
+     */
+    public CollisionResolver getCollisionResolver(){
+        return collisionResolvers.get(view.getCollisionResolver());
+    }
+
+    /**
+     * Get the selected data type by getting and parsing it from the view
+     * @return the selected data type
+     */
+    public DataType getDataType(){
+        return dataTypes.get(view.getDataType());
+    }
+
     /**
      * Specify the event for the create table button
      */
@@ -32,6 +62,12 @@ public class StartWindowController {
   
     }
 
- 
+    /**
+     * Set the visibility of the start window
+     * @param visible whether the start window is visible
+     */
+    public void setViewVisible(boolean visible){
+        view.setVisible(visible);
+    }
 
 }
