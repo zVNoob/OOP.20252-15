@@ -10,10 +10,10 @@ import java.awt.event.ActionListener;
  * User can choose table operation, input key, and run the visualization here
  */
 public class ActionControlPanel extends JPanel {
-  private String[] tableActions = { "Insert", "Search", "Delete" }; // Table action
-  private JTextField inputKeyField; // Input key field
-  private JComboBox<String> tableActionSelectBox; // Table action select box
-  private JButton runButton; // Run button
+  private final String[] tableActions = { "Insert", "Search", "Delete" }; // Table action
+  private final JTextField inputKeyField; // Input key field
+  private final JComboBox<String> tableActionSelectBox; // Table action select box
+  private final JButton runButton; // Run button
 
   /**
    * Create the control panel for the main window

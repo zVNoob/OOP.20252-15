@@ -8,11 +8,11 @@ import java.util.ArrayList;
 
 public class PseudocodePanel extends JPanel {
   /** Labels for each pseudocode line, stored in display order. */
-  private List<JLabel> lineLabels = new ArrayList<>();
+  private final List<JLabel> lineLabels = new ArrayList<>();
   /** Custom panel that paints the execution marker in the gutter. */
-  private JPanel linePanel;
+  private final JPanel linePanel;
   /** Status label below the title. */
-  private JLabel statusLabel;
+  private final JLabel statusLabel;
 
   /**
    * Constructs the pseudocode view with a title, a status label, and a
