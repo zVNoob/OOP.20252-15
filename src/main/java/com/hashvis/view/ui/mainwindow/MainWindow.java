@@ -1,0 +1,71 @@
+package com.hashvis.view.ui.mainwindow;
+
+import javax.swing.*;
+import javax.swing.border.EmptyBorder;
+
+import java.awt.*;
+
+public class MainWindow extends JFrame {
+  private final JPanel controlPanelArea;
+  private final JPanel hashTableArea;
+  private final JButton backButton;
+  private final ActionControlPanel actionControlPanel;
+  private final CreateControlPanel createControlPanel;
+  private final PseudocodePanel pseudoCodeView;
+
+  /**
+   * Constructs the main window layout with a back button, a control panel area,
+   * a pseudocode area, and a hash table area arranged in a Vertical split
+   * pane.
+   */
+  public MainWindow() {
+    setTitle("Hash Table Visualizer");
+    setSize(1300, 650);
+    setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    setLocationRelativeTo(null);
+
+    // --- Back button (top of the left column) ---
+    // The back button returns the user to the type/resolver selection menu.
+    // Its width is stretchable (MAX_VALUE) but its height is fixed at 25px
+    // so that it occupies minimal Vertical space.
+    backButton = new JButton("<- Back");
+    backButton.setMaximumSize(new Dimension(Integer.MAX_VALUE, 25));
+    backButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+    controlPanelArea = new JPanel(new BorderLayout(10, 10));
+    controlPanelArea.setMaximumSize(new Dimension(Integer.MAX_VALUE, 200));
+
+    JPanel leftPanel = new JPanel();
+    leftPanel.setLayout(new BoxLayout(leftPanel, BoxLayout.Y_AXIS));
+    leftPanel.setBorder(new EmptyBorder(10, 10, 10, 10));
+    leftPanel.add(backButton);
+    leftPanel.add(Box.createVerticalStrut(10));
+
+    createControlPanel = new CreateControlPanel();
+    createControlPanel.setAlignmentX(CENTER_ALIGNMENT);
+    leftPanel.add(createControlPanel);
+    leftPanel.add(Box.createVerticalStrut(20));
+
+    actionControlPanel = new ActionControlPanel();
+    actionControlPanel.setAlignmentX(CENTER_ALIGNMENT);
+    leftPanel.add(actionControlPanel);
+
+    JPanel managePanel = new JPanel(new BorderLayout());
+    managePanel.add(leftPanel, BorderLayout.NORTH);
+
+    hashTableArea = new JPanel(new BorderLayout());
+    hashTableArea.setBorder(new EmptyBorder(10, 10, 10, 10));
+
+    JPanel pseudoCodeArea = new JPanel(new BorderLayout());
+    pseudoCodeView = new PseudocodePanel();
+    pseudoCodeArea.add(pseudoCodeView, BorderLayout.CENTER);
+
+    // --- Vertical split pane ---
+    JSplitPane splitPane1 = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, managePanel, hashTableArea);
+    JSplitPane splitPane2 = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, splitPane1, pseudoCodeArea);
+    splitPane1.setDividerLocation(300);
+    splitPane2.setDividerLocation(750);
+    add(splitPane2, BorderLayout.CENTER);
+
+  }
+}
