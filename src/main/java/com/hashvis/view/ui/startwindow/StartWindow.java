@@ -100,7 +100,7 @@ public class StartWindow extends JFrame{
      */
     public JLabel createVisualImage(){
         //Extract the image from the resource path
-        ImageIcon imageIcon = new ImageIcon("OOP.20252-15-\\resource\\hash_table_vis.png");
+        ImageIcon imageIcon = new ImageIcon(getClass().getResource("/hash_table_vis.png"));
         JLabel img= new JLabel(imageIcon); //Wrap in JLabel
         img.setAlignmentX(CENTER_ALIGNMENT); //Center it
         return img;
