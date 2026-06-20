@@ -86,4 +86,12 @@ public class Table {
   public List<Row> getRows() {
     return Collections.unmodifiableList(rows);
   }
+
+  public boolean isFull(){
+    for(Row row : rows){
+      if(row.isEmpty())
+        return false;
+    }
+  return true;
+  }
 }

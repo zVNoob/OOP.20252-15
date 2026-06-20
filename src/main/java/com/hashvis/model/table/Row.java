@@ -84,6 +84,14 @@ public class Row {
     this.index = index;
   }
 
+  public boolean isEmpty(){
+    for(Item items : items){
+      if(!items.isGhosted())
+        return false;
+    }
+    return true;
+  }
+
   /**
    * Registers a listener for state and structural change callbacks.
    * Passing {@code null} removes the current listener.
