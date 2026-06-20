@@ -24,8 +24,8 @@ abstract class CollisionStrategyController implements CollisionResolver {
 
   private Row mark = null;
   private boolean ghost = false;
-  private int keyCount = 0;
   private boolean checkpoint = true;
+  
 
   /** Initializes strategy-specific state before a new operation. */
   abstract protected void uniqueInitalize(HashAction action);
@@ -101,10 +101,10 @@ abstract class CollisionStrategyController implements CollisionResolver {
     uniqueInitalize(action);
     return getPseudocode(action);
   }
-
+  
   @Override
   public Result nextStep() {
-    if (keyCount == table.size() && action == HashAction.INSERT && !useSeparateChaining()) {
+    if (table.isFull() && action== HashAction.INSERT && !useSeparateChaining()) {
       return new Result("Error: Table is full", -1);
     }
     Result tmp = firstStep();
@@ -140,7 +140,6 @@ abstract class CollisionStrategyController implements CollisionResolver {
       mark.removeItem(mark.getItems().get(0));
     }
     mark.addItem(key);
-    keyCount++;
     return new Result("Inserted " + key + " into bucket " + mark.getIndex() + "<br/>Traversal : " + collisonTraversal(),
         -1);
   }
@@ -188,7 +187,6 @@ abstract class CollisionStrategyController implements CollisionResolver {
       case HashAction.DELETE -> {
         Item item = row.getItems().get(0);
         item.ghost();
-        keyCount--;
         return new Result("Deleted key " + key + "\nTraversal : " + collisonTraversal(), -1);
       }
       default -> {

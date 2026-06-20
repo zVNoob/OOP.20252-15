@@ -14,6 +14,7 @@ import com.hashvis.model.util.*;
  * messages for each step.
  */
 public interface CollisionResolver {
+  
   /**
    * Holds the result of a single visualization step.
    *
