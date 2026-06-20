@@ -6,6 +6,10 @@ public enum DataType {
     public boolean validate(String value) {
       return value != null && !value.isEmpty();
     }
+    @Override
+    public String parse(String value) {
+      return value;
+    }
   },
   INTEGER {
     @Override
@@ -17,7 +21,12 @@ public enum DataType {
         return false;
       }
     }
+    @Override
+    public String parse(String value) {
+      return Integer.parseInt(value) + "";
+    }
   };
 
   public abstract boolean validate(String value);
+  public abstract String parse(String value);
 }

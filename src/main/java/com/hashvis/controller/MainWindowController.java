@@ -62,7 +62,7 @@ public class MainWindowController {
       if (inputKey == null)
         throw new IllegalArgumentException("Empty key input field");
       if (dataType.validate(inputKey))
-        return inputKey;
+        return dataType.parse(inputKey);
       else
         throw new IllegalArgumentException("Invalid key type");
     } catch (Exception e) {
