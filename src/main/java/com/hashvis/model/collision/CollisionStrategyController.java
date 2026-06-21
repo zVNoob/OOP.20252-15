@@ -25,6 +25,7 @@ abstract class CollisionStrategyController implements CollisionResolver {
   private Row mark = null;
   private boolean ghost = false;
   private boolean checkpoint = true;
+  private Row currentRow = null;
   
 
   /** Initializes strategy-specific state before a new operation. */
@@ -33,8 +34,10 @@ abstract class CollisionStrategyController implements CollisionResolver {
   /** Performs the first step (typically hashing) and returns its result. */
   abstract protected Result firstStep();
 
-  /** Searches for a slot or key during probing. */
-  abstract protected Result searching();
+  /**  Travel to next bucket or key during probing. */
+  abstract protected Row nextProbe(Row row);
+  /** delete the Item after finding it. */
+  abstract protected Result deleteItem(Row row);
 
   /** Returns a string describing the traversal path so far. */
   abstract protected String collisonTraversal();
@@ -98,6 +101,7 @@ abstract class CollisionStrategyController implements CollisionResolver {
     checkpoint = true;
     mark = null;
     ghost = false;
+    currentRow=null;
     uniqueInitalize(action);
     return getPseudocode(action);
   }
@@ -133,15 +137,13 @@ abstract class CollisionStrategyController implements CollisionResolver {
    */
   protected Result processInsertion() {
     if (mark == null) {
-      return new Result("Can't insert " + key + " key into the hash table " + "<br/>Traversal : " + collisonTraversal(),
-          -1);
+      return new Result("Can't insert " + key + " key into the hash table " + "<br/>Traversal : " + collisonTraversal(),-1);
     }
     if (ghost) {
       mark.removeItem(mark.getItems().get(0));
     }
     mark.addItem(key);
-    return new Result("Inserted " + key + " into bucket " + mark.getIndex() + "<br/>Traversal : " + collisonTraversal(),
-        -1);
+    return new Result("Inserted " + key + " into bucket " + mark.getIndex() + "<br/>Traversal : " + collisonTraversal(),-1);
   }
 
   /**
@@ -185,13 +187,32 @@ abstract class CollisionStrategyController implements CollisionResolver {
         return new Result("Error: Duplicate key " + key + "<br/>Traversal : " + collisonTraversal(), -1);
       }
       case HashAction.DELETE -> {
-        Item item = row.getItems().get(0);
-        item.ghost();
-        return new Result("Deleted key " + key + "\nTraversal : " + collisonTraversal(), -1);
+        return deleteItem(row);
       }
       default -> {
         return new Result("Found key " + key + "<br/>Traversal : " + collisonTraversal(), -1);
       }
     }
   }
+  protected Result searching() {
+    if (currentRow == null) {
+      currentRow = nextProbe(currentRow);
+      if(currentRow == null){return null;}
+      return new Result("Accessing bucket index " + currentRow.getIndex(), 0);
+    }
+    int caset = searching_bound(currentRow);
+    /// calling searching_bound to check if the action meet the requiment to stop
+    switch (caset) {
+      case 1 -> {
+        if(!useSeparateChaining()){currentRow = null;}
+        return null;
+      }
+      case 2 -> {
+        return processFoundItem(currentRow);
+      }
+    }
+    currentRow = null;
+    return new Result("Checking item: " + " No match", 0);
+  }
+
 }
