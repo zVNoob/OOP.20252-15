@@ -20,7 +20,8 @@ import com.hashvis.model.table.Table;
  * A {@code ComponentListener} on the scroll pane's viewport re-computes the
  * content panel's preferred width whenever the viewport is resized. This is
  * necessary because the wrapping strategy (used by
- * {@link com.hashvis.view.table.OpenAddressingTableView OpenAddressingTableView})
+ * {@link com.hashvis.view.table.OpenAddressingTableView
+ * OpenAddressingTableView})
  * depends on the available width. Without this listener, the content panel
  * would keep its initial preferred width and never re-wrap when the window
  * is resized.
@@ -44,19 +45,5 @@ public abstract class TableView extends JScrollPane {
     this.setViewportView(content);
     this.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_AS_NEEDED);
     this.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
-
-    // --- Viewport resize listener ---
-    // When the viewport width changes (e.g., window resize), the content
-    // panel's preferred width is updated to fill the viewport, while the
-    // preferred height is re-computed from the layout manager (which may
-    // re-wrap components when the width changes).
-    this.getViewport().addComponentListener(new ComponentAdapter() {
-      @Override
-      public void componentResized(ComponentEvent e) {
-        Dimension pref = content.getLayout().preferredLayoutSize(content);
-        content.setPreferredSize(new Dimension(getViewport().getWidth(), pref.height));
-        content.revalidate();
-      }
-    });
   }
 }
