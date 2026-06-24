@@ -1,6 +1,8 @@
 package com.hashvis.view.table;
 
 import java.awt.*;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 
 import com.hashvis.model.table.Table;
 
@@ -30,25 +32,27 @@ public class OpenAddressingTableView extends TableView {
    *
    * Unlike Swing's {@code FlowLayout}, this layout:
    * <ul>
-   *   <li>Measures each component's preferred size and breaks to a new row
-   *       when the cumulative width exceeds the target width.</li>
-   *   <li>Tracks the tallest component in each row to set the row height
-   *       consistently.</li>
-   *   <li>Uses the same wrapping algorithm in both
-   *       {@link #preferredLayoutSize} and {@link #layoutContainer}, so the
-   *       calculated preferred height matches the actual layout.</li>
+   * <li>Measures each component's preferred size and breaks to a new row
+   * when the cumulative width exceeds the target width.</li>
+   * <li>Tracks the tallest component in each row to set the row height
+   * consistently.</li>
+   * <li>Uses the same wrapping algorithm in both
+   * {@link #preferredLayoutSize} and {@link #layoutContainer}, so the
+   * calculated preferred height matches the actual layout.</li>
    * </ul>
    */
   private static class WrapLayout extends FlowLayout {
     /** Horizontal and vertical gap between components (10px). */
     private static final int GAP = 10;
     /** Fallback container width when the target has not been sized yet. */
-    private static final int DEFAULT_WIDTH = 400;
+    private static final int DEFAULT_WIDTH = 100;
 
     /** Creates a wrapping flow layout with 10px gaps and left alignment. */
     WrapLayout() {
       super(FlowLayout.LEFT, GAP, GAP);
     }
+
+    private int minWidth = DEFAULT_WIDTH;
 
     @Override
     /**
@@ -64,13 +68,17 @@ public class OpenAddressingTableView extends TableView {
         if (targetWidth <= 0)
           targetWidth = DEFAULT_WIDTH;
 
-        int x = 0;        // current x position within the row
-        int y = 0;        // current y position (top of current row)
+        int x = 0; // current x position within the row
+        int y = 0; // current y position (top of current row)
         int rowHeight = 0; // tallest component in the current row
+
+        minWidth = DEFAULT_WIDTH;
 
         for (Component comp : target.getComponents()) {
           if (comp.isVisible()) {
             Dimension d = comp.getPreferredSize();
+            if (d.width > minWidth)
+              minWidth = d.width;
             // If this component would overflow the row, wrap to next line
             if (x + d.width > targetWidth && x > 0) {
               x = 0;
@@ -98,13 +106,17 @@ public class OpenAddressingTableView extends TableView {
         if (targetWidth <= 0)
           targetWidth = DEFAULT_WIDTH;
 
-        int x = GAP;     // start with left gap
-        int y = GAP;     // start with top gap
+        int x = GAP; // start with left gap
+        int y = GAP; // start with top gap
         int rowHeight = 0;
+
+        minWidth = DEFAULT_WIDTH;
 
         for (Component comp : target.getComponents()) {
           if (comp.isVisible()) {
             Dimension d = comp.getPreferredSize();
+            if (d.width > minWidth)
+              minWidth = d.width;
             // Same wrapping logic as preferredLayoutSize
             if (x + d.width > targetWidth && x > GAP) {
               x = GAP;
@@ -118,6 +130,10 @@ public class OpenAddressingTableView extends TableView {
           }
         }
       }
+    }
+
+    public int getMinWidth() {
+      return minWidth;
     }
 
     @Override
@@ -141,10 +157,19 @@ public class OpenAddressingTableView extends TableView {
    */
   public OpenAddressingTableView(Table table) {
     super(table);
-    content.setLayout(new WrapLayout());
+    WrapLayout layout = new WrapLayout();
+    content.setLayout(layout);
     for (int i = 0; i < table.getRows().size(); i++) {
       RowView rowView = new RowView(table.getRows().get(i));
       content.add(rowView);
     }
+    this.getViewport().addComponentListener(new ComponentAdapter() {
+      @Override
+      public void componentResized(ComponentEvent e) {
+        Dimension pref = content.getLayout().preferredLayoutSize(content);
+        content.setPreferredSize(new Dimension(Math.max(getViewport().getWidth(), layout.getMinWidth()), pref.height));
+        content.revalidate();
+      }
+    });
   }
 }
