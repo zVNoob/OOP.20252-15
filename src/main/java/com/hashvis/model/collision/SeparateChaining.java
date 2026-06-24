@@ -19,7 +19,6 @@ public class SeparateChaining extends CollisionStrategyController {
   private Item currentItem = null;
   private HashFunction hashFunc;
   private Integer hashValue = null;
-  private Row currentRow = null;
   private ArrayList<String> traversal;
 
   @Override
@@ -80,7 +79,6 @@ public class SeparateChaining extends CollisionStrategyController {
     traversal = new ArrayList<>();
     currentItem = null;
     hashValue = null;
-    currentRow = null;
   }
 
   @Override
@@ -106,25 +104,11 @@ public class SeparateChaining extends CollisionStrategyController {
     return row;
   }
 
-  @Override
-  protected Result searching() {
-    if (currentRow == null) {
-      currentRow = handleBucketSelection(hashValue, 0);
-      return new Result("Acessing row " + currentRow.getIndex(), 0);
-    }
-    int caset = searching_bound(currentRow);
-    /// calling searching_bound to check if the action meet the requiment to stop
-    switch (caset) {
-      case 1 -> {
-        return null;
-      }
-      case 2 -> {
-        return processFoundItem(currentRow);
-      }
-    }
-    return new Result("Checking item: " + currentItem.getName() + " No match", 0);
-  }
 
+  @Override
+  protected Row nextProbe(Row currentRow) {
+    return handleBucketSelection(hashValue, 0);
+  }
   @Override
   protected String collisonTraversal() {
     if (traversal.size() <= 0) {
@@ -132,23 +116,11 @@ public class SeparateChaining extends CollisionStrategyController {
     }
     return String.join("-> ", traversal);
   }
-
   @Override
-  protected Result processFoundItem(Row row) {
-    switch (action) {
-      case HashAction.INSERT -> {
-        return new Result("Error: Duplicate key " + key + "<br/>Traversal : " + collisonTraversal(), -1);
-      }
-      case HashAction.DELETE -> {
-        row.removeItem(currentItem);
-        return new Result("Deleted key " + key + "<br/>Traversal : " + collisonTraversal(), -1);
-      }
-      default -> {
-        return new Result("Found key " + key + "<br/>Traversal : " + collisonTraversal(), -1);
-      }
-    }
+  protected Result deleteItem(Row row){
+    row.removeItem(currentItem);
+    return new Result("Deleted key " + key + "<br/>Traversal : " + collisonTraversal(), -1);
   }
-
   protected Result handleHashing() {
     hashValue = hashFunc.compute(key, table.size());
     return new Result("Hash value: " + hashValue, 0);

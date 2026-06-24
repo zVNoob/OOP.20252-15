@@ -19,7 +19,6 @@ abstract class OpenAddressing extends CollisionStrategyController {
   private Integer probeCount = 0;
   private Integer hashValue = null;
   private HashFunction hashFunc;
-  private Row currentRow = null;
   private ArrayList<Integer> traversal;
 
   /**
@@ -46,7 +45,6 @@ abstract class OpenAddressing extends CollisionStrategyController {
     traversal = new ArrayList<>();
     probeCount = 0;
     hashValue = null;
-    currentRow = null;
   }
 
   @Override
@@ -121,35 +119,20 @@ abstract class OpenAddressing extends CollisionStrategyController {
   }
 
   @Override
-  protected Result searching() {
-    if (currentRow == null) {
-      if (probeCount == table.size()) {
-        probeCount = 0;
-        return null;
-      }
-      if(hashValue == null){
-         currentRow = table.getRow(handleBucketSelection(0, probeCount));
-      }else{
-        currentRow = table.getRow(handleBucketSelection(hashValue, probeCount));
-      }
-      
-      probeCount++;
-      traversal.add(currentRow.getIndex());
-      return new Result("Accessing bucket index " + currentRow.getIndex(), 0);
+  protected Row nextProbe(Row currentRow) {
+    if (probeCount == table.size()) {
+      probeCount = 0;
+      return null;
     }
-    int caset = searching_bound(currentRow);
-    /// calling searching_bound to check if the action meet the requiment to stop
-    switch (caset) {
-      case 1 -> {
-        currentRow = null;
-        return null;
-      }
-      case 2 -> {
-        return processFoundItem(currentRow);
-      }
+    if(hashValue == null){
+      currentRow = table.getRow(handleBucketSelection(0, probeCount));
+    }else{
+      currentRow = table.getRow(handleBucketSelection(hashValue, probeCount));
     }
-    currentRow = null;
-    return new Result("Checking item: " + " No match", 0);
+    
+    probeCount++;
+    traversal.add(currentRow.getIndex());
+    return currentRow;
   }
 
   @Override
@@ -158,5 +141,11 @@ abstract class OpenAddressing extends CollisionStrategyController {
       return "[]";
     }
     return traversal.toString();
+  }
+  @Override
+  protected Result deleteItem(Row row){
+    Item item = row.getItems().get(0);
+    item.ghost();
+    return new Result("Deleted key " + key + "\nTraversal : " + collisonTraversal(), -1);
   }
 }
