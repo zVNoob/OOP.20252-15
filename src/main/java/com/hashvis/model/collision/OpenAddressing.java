@@ -29,7 +29,8 @@ abstract class OpenAddressing extends CollisionStrategyController {
    * @return the bucket index to visit next
    */
   abstract protected int handleBucketSelection(int hashValue, int probeCount);
-
+  /** Returns the pseudocode line describing the bucket index formula. */
+  abstract protected String getCurrentResolverType();
   @Override
   public boolean useSeparateChaining() {
     return false;
@@ -60,7 +61,7 @@ abstract class OpenAddressing extends CollisionStrategyController {
    *
    * @return the result with the hash value and pseudocode line
    */
-  private Result handleHashing() {
+  protected Result handleHashing() {
     hashValue = hashFunc.compute(key, table.size());
     return new Result("Hash value: " + hashValue, 0);
   }
@@ -81,7 +82,7 @@ abstract class OpenAddressing extends CollisionStrategyController {
     pseudocode.add(" if HT[i] == key stop insertion");
     pseudocode.add(" step++");
     pseudocode.add(" if step == size of HT stop insertion");
-    pseudocode.add(getcurrent_ResolverType());
+    pseudocode.add(getCurrentResolverType());
     pseudocode.add("insert key at suitable space ");
     return pseudocode;
   }
@@ -93,7 +94,7 @@ abstract class OpenAddressing extends CollisionStrategyController {
     pseudocode.add(" if (HT[i] == key) HT[i] = DELETED ; break");
     pseudocode.add(" step++");
     pseudocode.add(" if step == size of HT, stop deletion");
-    pseudocode.add(getcurrent_ResolverType());
+    pseudocode.add(getCurrentResolverType());
     return pseudocode;
   }
 
@@ -104,12 +105,12 @@ abstract class OpenAddressing extends CollisionStrategyController {
     pseudocode.add(" if (HT[i] == key) return 'found at index i'");
     pseudocode.add(" step++");
     pseudocode.add(" if step == size of HT, stop searching");
-    pseudocode.add(getcurrent_ResolverType());
+    pseudocode.add(getCurrentResolverType());
     return pseudocode;
   }
 
   @Override
-  protected Item currentbucketValue(Row row) {
+  protected Item currentBucketValue(Row row) {
     try {
       Item item = row.getItems().get(0);
       return item;

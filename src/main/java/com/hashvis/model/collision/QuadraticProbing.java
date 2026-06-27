@@ -7,7 +7,7 @@ package com.hashvis.model.collision;
  */
 public class QuadraticProbing extends OpenAddressing  {
   @Override
-  protected String getcurrent_ResolverType(){
+  protected String getCurrentResolverType(){
     return " i = (base + step**2) % size of HT";
   }
   @Override

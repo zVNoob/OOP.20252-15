@@ -28,7 +28,7 @@ public class DoubleHashing extends OpenAddressing {
   }
 
   @Override
-  protected String getcurrent_ResolverType() {
+  protected String getCurrentResolverType() {
     return " i = (base + step * jumpdistance) % size of HT";
   }
 
