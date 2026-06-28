@@ -19,6 +19,7 @@ public class SeparateChaining extends CollisionStrategyController {
   private Item currentItem = null;
   private HashFunction hashFunc;
   private Integer hashValue = null;
+  private Integer probeCount = 0;
   private ArrayList<String> traversal;
 
   @Override
@@ -74,6 +75,7 @@ public class SeparateChaining extends CollisionStrategyController {
   @Override
   protected void uniqueInitalize(HashAction action) {
     this.action = action;
+    probeCount = 0;
     traversal = new ArrayList<>();
     currentItem = null;
     hashValue = null;
@@ -89,11 +91,14 @@ public class SeparateChaining extends CollisionStrategyController {
 
   @Override
   protected Item currentBucketValue(Row row) {
-    currentItem = row.nextItem();
-    if (currentItem != null) {
-      traversal.add(currentItem.getName());
+    try {
+      Item item = row.getItems().get(probeCount);
+      traversal.add(item.getName());
+      probeCount++;
+      return item;
+    } catch (Exception e) {
+      return null;
     }
-    return currentItem;
   }
 
   // Resolution steps
@@ -105,7 +110,7 @@ public class SeparateChaining extends CollisionStrategyController {
 
   @Override
   protected Row nextProbe(Row currentRow) {
-    return handleBucketSelection(hashValue, 0);
+    return handleBucketSelection(hashValue, probeCount);
   }
   @Override
   protected String collisonTraversal() {
