@@ -112,7 +112,7 @@ abstract class OpenAddressing extends CollisionStrategyController {
   @Override
   protected Item currentBucketValue(Row row) {
     try {
-      Item item = row.getItems().get(0);
+      Item item = row.getItem(0);
       return item;
     } catch (Exception e) {
       return null;

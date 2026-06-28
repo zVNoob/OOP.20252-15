@@ -92,7 +92,7 @@ public class SeparateChaining extends CollisionStrategyController {
   @Override
   protected Item currentBucketValue(Row row) {
     try {
-      Item item = row.getItems().get(probeCount);
+      Item item = row.getItem(probeCount);
       traversal.add(item.getName());
       probeCount++;
       return item;

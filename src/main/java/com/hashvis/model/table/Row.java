@@ -112,16 +112,17 @@ public class Row {
    *
    * @return the next {@link Item}, or {@code null} if there are no more items
    */
-  public Item nextItem() {
+  public Item getItem(int target) {
     if (items.isEmpty())
       return null;
-    if (currentItem == items.size())
+    if (currentItem >= items.size())
       return null;
     if (currentItem != -1)
       items.get(currentItem).unchoose();
-    if (++currentItem == items.size())
+    currentItem = target;
+    if (currentItem >= items.size())
       return null;
-    Item item = items.get(currentItem);
+    Item item = items.get(target);
     item.choose();
     return item;
   }
