@@ -110,6 +110,9 @@ public class SeparateChaining extends CollisionStrategyController {
 
   @Override
   protected Row nextProbe(Row currentRow) {
+    if(hashValue==null){
+      return handleBucketSelection(0, probeCount);
+    }
     return handleBucketSelection(hashValue, probeCount);
   }
   @Override
