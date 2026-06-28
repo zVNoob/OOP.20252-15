@@ -43,10 +43,7 @@ abstract class CollisionStrategyController implements CollisionResolver {
   abstract protected String collisonTraversal();
 
   /** Returns the current item value in the given row (bucket or chain). */
-  abstract protected Item currentbucketValue(Row row);
-
-  /** Returns the pseudocode line describing the bucket index formula. */
-  abstract protected String getcurrent_ResolverType();
+  abstract protected Item currentBucketValue(Row row);
 
   abstract protected ArrayList<String> caseInsert();
 
@@ -152,8 +149,8 @@ abstract class CollisionStrategyController implements CollisionResolver {
    * @param row the row to inspect
    * @return 0 if no match, 1 if empty slot found, 2 if key matches
    */
-  protected int searching_bound(Row row) {
-    Item item = currentbucketValue(row);
+  protected int searchingBound(Row row) {
+    Item item = currentBucketValue(row);
     if (item == null) {
       if (mark == null) {
         mark = row;
@@ -200,11 +197,11 @@ abstract class CollisionStrategyController implements CollisionResolver {
       if(currentRow == null){return null;}
       return new Result("Accessing bucket index " + currentRow.getIndex(), 0);
     }
-    int caset = searching_bound(currentRow);
+    int caset = searchingBound(currentRow);
     /// calling searching_bound to check if the action meet the requiment to stop
     switch (caset) {
       case 1 -> {
-        if(!useSeparateChaining()){currentRow = null;}
+        currentRow = null;
         return null;
       }
       case 2 -> {

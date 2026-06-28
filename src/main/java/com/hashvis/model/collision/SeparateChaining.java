@@ -37,9 +37,7 @@ public class SeparateChaining extends CollisionStrategyController {
     pseudocode.add("i=hash(k,n), chain = HT_SC[i]");
     return pseudocode;
   }
-
-  @Override
-  protected String getcurrent_ResolverType() {
+  protected String getCurrentResolverType() {
     return "chain = chain.next";
   }
 
@@ -48,7 +46,7 @@ public class SeparateChaining extends CollisionStrategyController {
     ArrayList<String> pseudocode = new ArrayList<String>();
     pseudocode.add("while(chain != null)");
     pseudocode.add("if chain.value == key, stop insertion");
-    pseudocode.add(getcurrent_ResolverType());
+    pseudocode.add(getCurrentResolverType());
     pseudocode.add("insert key at the end of chain");
     return pseudocode;
   }
@@ -58,7 +56,7 @@ public class SeparateChaining extends CollisionStrategyController {
     ArrayList<String> pseudocode = new ArrayList<String>();
     pseudocode.add("while(chain != null)");
     pseudocode.add("if chain.value == key, delete key");
-    pseudocode.add(getcurrent_ResolverType());
+    pseudocode.add(getCurrentResolverType());
     pseudocode.add("can't find key");
     return pseudocode;
   }
@@ -68,7 +66,7 @@ public class SeparateChaining extends CollisionStrategyController {
     ArrayList<String> pseudocode = new ArrayList<String>();
     pseudocode.add("while(chain != null)");
     pseudocode.add("if chain.value == key, return searching");
-    pseudocode.add(getcurrent_ResolverType());
+    pseudocode.add(getCurrentResolverType());
     pseudocode.add("can't find key");
     return pseudocode;
   }
@@ -90,7 +88,7 @@ public class SeparateChaining extends CollisionStrategyController {
   }
 
   @Override
-  protected Item currentbucketValue(Row row) {
+  protected Item currentBucketValue(Row row) {
     currentItem = row.nextItem();
     if (currentItem != null) {
       traversal.add(currentItem.getName());

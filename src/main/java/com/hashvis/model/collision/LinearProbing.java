@@ -11,7 +11,7 @@ public class LinearProbing extends OpenAddressing {
     return (hashValue+probeCount)%table.size();
   }
   @Override
-  protected String getcurrent_ResolverType(){
+  protected String getCurrentResolverType(){
     return " i = (base + step) % size of HT";
   }
 }
